@@ -1,0 +1,15 @@
+{
+  "name": "os-mini",
+  "version": "1.0.0",
+  "description": "KernelPulse: I/O system emulator with C core compiled to WebAssembly",
+  "private": true,
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.js",
+    "build": "npm run build:wasm",
+    "dev": "npx --yes http-server -c-1 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

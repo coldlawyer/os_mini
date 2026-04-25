@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KernelPulse Dashboard</title>
+    <meta
+      name="description"
+      content="Interactive dashboard for simulating device drivers and interrupt handling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body class="app-page">
+    <div class="noise-layer" aria-hidden="true"></div>
+    <div class="grid-layer" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">KernelPulse Control Plane</p>
+        <h1>I/O System Emulator</h1>
+      </div>
+      <div class="topbar-actions">
+        <p id="session-user" class="session-user">User</p>
+        <button id="logout-btn" class="btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="control-column">
+        <section class="panel">
+          <h2>Device Driver Registry</h2>
+          <form id="register-form" class="stack-form" novalidate>
+            <label>
+              Device ID
+              <input id="device-id" type="number" min="1" max="999" required />
+            </label>
+            <label>
+              Driver Type
+              <select id="device-kind" required>
+                <option value="1">Disk Controller</option>
+                <option value="2">Keyboard Interface</option>
+                <option value="3">Printer Port</option>
+                <option value="4">Network Adapter</option>
+                <option value="5">Sensor Bus</option>
+                <option value="6">USB Host</option>
+              </select>
+            </label>
+            <label>
+              Base Latency (ticks)
+              <input id="device-latency" type="number" min="1" max="999" value="4" required />
+            </label>
+            <button class="btn-primary" type="submit">Register Driver</button>
+          </form>
+
+          <form id="remove-form" class="inline-form" novalidate>
+            <label>
+              Remove ID
+              <input id="remove-device-id" type="number" min="1" max="999" required />
+            </label>
+            <button class="btn-warning" type="submit">Unload Driver</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>I/O Request Generator</h2>
+          <form id="io-form" class="stack-form" novalidate>
+            <label>
+              Device ID
+              <input id="io-device-id" type="number" min="1" max="999" required />
+            </label>
+            <label>
+              Operation
+              <select id="io-operation" required>
+                <option value="1">READ</option>
+                <option value="2">WRITE</option>
+                <option value="3">OPEN</option>
+                <option value="4">CLOSE</option>
+                <option value="5">FLUSH</option>
+              </select>
+            </label>
+            <label>
+              Payload (bytes)
+              <input id="io-bytes" type="number" min="1" max="65535" value="1024" required />
+            </label>
+            <label>
+              Priority (0-10)
+              <input id="io-priority" type="number" min="0" max="10" value="5" required />
+            </label>
+            <button class="btn-primary" type="submit">Queue I/O Request</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Scheduler Controls</h2>
+          <form id="clock-form" class="inline-form" novalidate>
+            <label>
+              Advance Tick(s)
+              <input id="clock-ticks" type="number" min="1" max="1000" value="3" required />
+            </label>
+            <button class="btn-secondary" type="submit">Advance Clock</button>
+          </form>
+
+          <div class="button-grid">
+            <button id="handle-one-btn" class="btn-secondary" type="button">Handle Next IRQ</button>
+            <button id="handle-ready-btn" class="btn-secondary" type="button">Drain Ready IRQs</button>
+            <button id="burst-btn" class="btn-warning" type="button">Inject I/O Burst</button>
+            <button id="verify-flow-btn" class="btn-ghost" type="button">Run Functional Check</button>
+          </div>
+
+          <label class="toggle-row" for="auto-run-toggle">
+            <input id="auto-run-toggle" type="checkbox" />
+            <span>Auto-run interrupt service loop</span>
+          </label>
+        </section>
+      </aside>
+
+      <section class="workspace-column">
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <p>Clock</p>
+            <h3 id="metric-clock">0</h3>
+          </article>
+          <article class="metric-card">
+            <p>Pending IRQs</p>
+            <h3 id="metric-pending">0</h3>
+          </article>
+          <article class="metric-card">
+            <p>Ready IRQs</p>
+            <h3 id="metric-ready">0</h3>
+          </article>
+          <article class="metric-card">
+            <p>Handled IRQs</p>
+            <h3 id="metric-handled">0</h3>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title-row">
+            <h2>Interrupt Timeline</h2>
+            <p id="queue-state" class="code-pill">Queue Stable</p>
+          </div>
+          <ul id="interrupt-log" class="log-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Registered Device Drivers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Driver</th>
+                  <th>Latency</th>
+                  <th>Busy</th>
+                  <th>Total</th>
+                  <th>Completed</th>
+                  <th>Failed</th>
+                  <th>Interrupts</th>
+                </tr>
+              </thead>
+              <tbody id="device-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="app-message" class="floating-message" aria-live="assertive"></div>
+
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>

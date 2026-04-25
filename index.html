@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KernelPulse | OS I/O Emulator</title>
+    <meta
+      name="description"
+      content="KernelPulse simulates device drivers and interrupt handling for an Operating Systems mini project."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="noise-layer" aria-hidden="true"></div>
+    <div class="grid-layer" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+
+    <main class="auth-layout">
+      <section class="brand-panel reveal">
+        <p class="eyebrow">Operating Systems Mini Project</p>
+        <h1>KernelPulse I/O System Emulator</h1>
+        <p class="lead">
+          Explore how modern kernels manage I/O: register simulated device drivers, queue
+          requests, and process hardware interrupts in a live browser dashboard powered by a C
+          core.
+        </p>
+
+        <div class="chip-row" aria-label="Project highlights">
+          <span class="chip">C Runtime Core</span>
+          <span class="chip">WebAssembly Engine</span>
+          <span class="chip">Interrupt Timeline</span>
+          <span class="chip">Driver Metrics</span>
+        </div>
+
+        <div class="brand-stats">
+          <article class="stat-card">
+            <h2>Driver Layer</h2>
+            <p>Register up to 16 devices with custom latency and behavior classes.</p>
+          </article>
+          <article class="stat-card">
+            <h2>IRQ Engine</h2>
+            <p>Priority-based interrupt dispatch with ready-queue scheduling.</p>
+          </article>
+          <article class="stat-card">
+            <h2>Live Telemetry</h2>
+            <p>Track throughput, failures, and pending interrupts in real time.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-panel reveal">
+        <div class="auth-card">
+          <div class="tab-switch" role="tablist" aria-label="Authentication">
+            <button id="tab-signup" class="tab active" type="button" role="tab" aria-selected="true">
+              Sign Up
+            </button>
+            <button id="tab-login" class="tab" type="button" role="tab" aria-selected="false">
+              Login
+            </button>
+          </div>
+
+          <form id="signup-form" class="auth-form" novalidate>
+            <label>
+              Full Name
+              <input id="signup-name" name="name" type="text" placeholder="Your Name" required />
+            </label>
+            <label>
+              Email
+              <input id="signup-email" name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input
+                id="signup-password"
+                name="password"
+                type="password"
+                minlength="6"
+                placeholder="Create a password"
+                required
+              />
+            </label>
+            <label>
+              Confirm Password
+              <input
+                id="signup-confirm"
+                name="confirmPassword"
+                type="password"
+                minlength="6"
+                placeholder="Re-enter password"
+                required
+              />
+            </label>
+            <button class="btn-primary" type="submit">Create Account</button>
+          </form>
+
+          <form id="login-form" class="auth-form" novalidate hidden>
+            <label>
+              Email
+              <input id="login-email" name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input id="login-password" name="password" type="password" placeholder="Password" required />
+            </label>
+            <button class="btn-primary" type="submit">Login to Dashboard</button>
+          </form>
+
+          <div class="seed-box" aria-label="Seed credentials for testing">
+            <p class="seed-title">Seed Login Accounts</p>
+            <ul class="seed-list">
+              <li>
+                <span>demo@kernelpulse.dev</span>
+                <strong>Demo@123</strong>
+              </li>
+              <li>
+                <span>tester@kernelpulse.dev</span>
+                <strong>Test@123</strong>
+              </li>
+            </ul>
+          </div>
+
+          <p class="auth-disclaimer">
+            This project uses local browser storage for demo authentication.
+          </p>
+        </div>
+
+        <div id="auth-message" class="inline-message" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="./assets/auth.js" defer></script>
+  </body>
+</html>
